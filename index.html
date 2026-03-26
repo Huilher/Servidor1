@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>DADOS EM TEMPO REAL</h2>
+
+<div id="painel"> Aguardando dados</div>
+
+ <script>
+    const socket = new WebSocket('ws://localhost:8081');
+    const painel = document.getElementById('painel');
+    
+    socket.onmessage = (event) => {
+        const novoItem = document.createElement('p');
+        novoItem.innerText = event.data;
+        painel.prepend(novoItem);
+
+    };
+
+ </script>
+
+</body>
+
+</html>
